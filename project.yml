@@ -10,7 +10,7 @@ targets:
     platform: iOS
     deploymentTarget: "15.0"
     sources:
-      - path: Sources
+      - path: Sources/Parcel
     info:
       path: Sources/Info.plist
       properties:
