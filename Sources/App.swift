@@ -90,8 +90,8 @@ struct ContentView: View {
     }
     func importText(_ t: String) {
         let code = firstMatch(t, pattern: "(?:取件码|提货码|取货码)[:：\\s]*([A-Za-z0-9\\-]{4,12})") ?? firstMatch(t, pattern: "\\b(\\d{1,2}-\\d{1,2}-\\d{3,6})\\b") ?? ""
-        let platforms = ["淘宝","拼多多","京东","抖音","天猫","闲鱼"]
-        let companies = ["中通","圆通","申通","韵达","顺丰","极兔","邮政","菜鸟","京东快递","德邦"]
+        let platforms = ["淘宝","天猫","拼多多","京东","抖音","快手","闲鱼","唯品会","得物","苏宁","菜鸟","丰巢","妈妈驿站","兔喜","邮政","美团","饿了么","小红书","1688","阿里巴巴"]
+        let companies = ["中通","圆通","申通","韵达","顺丰","极兔","邮政","菜鸟","京东快递","德邦","丰网","跨越","安能","百世","丹鸟","菜鸟速递"]
         let platform = platforms.first { t.contains($0) } ?? "其他"
         let company = companies.first { t.contains($0) } ?? ""
         parcels.insert(Parcel(code: code, platform: platform, company: company, location: "", note: String(t.prefix(120))), at: 0)
@@ -121,7 +121,7 @@ struct AddView: View {
         Form {
             TextField("取件码", text: $code)
             Picker("平台", selection: $platform) {
-                ForEach(["淘宝","拼多多","京东","抖音","其他"], id: \.self) { Text($0) }
+                ForEach(["淘宝","天猫","拼多多","京东","抖音","快手","闲鱼","唯品会","得物","菜鸟","丰巢","其他"], id: \.self) { Text($0) }
             }
             TextField("快递公司", text: $company)
             TextField("取件地点", text: $location)
