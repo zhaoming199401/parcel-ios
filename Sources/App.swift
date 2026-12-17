@@ -51,6 +51,13 @@ struct ContentView: View {
                     Button("粘贴导入") { showPaste = true }.buttonStyle(.borderedProminent)
                     Button("添加包裹") { showAdd = true }.buttonStyle(.bordered)
                 }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        ForEach([("淘宝","https://www.taobao.com"),("天猫","https://www.tmall.com"),("拼多多","https://mobile.yangkeduo.com"),("京东","https://www.jd.com"),("抖音","https://www.douyin.com"),("快手","https://www.kuaishou.com"),("闲鱼","https://www.goofish.com"),("唯品会","https://www.vip.com"),("得物","https://www.dewu.com"),("菜鸟","https://www.cainiao.com"),("丰巢","https://www.fcbox.com")], id: \.0) { item in
+                            Link(item.0, destination: URL(string: item.1)!).buttonStyle(.bordered)
+                        }
+                    }.padding(.horizontal)
+                }
                 Picker("", selection: $filter) {
                     Text("未取").tag("未取"); Text("已取件").tag("已取件"); Text("全部").tag("全部")
                 }.pickerStyle(.segmented).padding(.horizontal)
