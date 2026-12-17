@@ -12,7 +12,7 @@ targets:
     sources:
       - path: Sources/Parcel
     info:
-      path: Sources/Info.plist
+      path: Info.plist
       properties:
         CFBundleDisplayName: 包裹取件
         UILaunchStoryboardName: ""
