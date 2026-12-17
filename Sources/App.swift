@@ -7,6 +7,7 @@ struct Parcel: Identifiable, Codable {
     var company: String
     var location: String
     var note: String
+    var owner: String = "我"
     var picked: Bool = false
     var date: Date = Date()
 }
@@ -65,7 +66,7 @@ struct ContentView: View {
                 List {
                     ForEach(filtered) { p in
                         VStack(alignment: .leading, spacing: 4) {
-                            HStack { Text(p.code.isEmpty ? "无取件码" : p.code).font(.title3).bold(); Spacer(); Text(p.platform).foregroundColor(.secondary) }
+                            HStack { Text(p.code.isEmpty ? "无取件码" : p.code).font(.title3).bold(); Spacer(); Text(p.owner + " · " + p.platform).foregroundColor(.secondary) }
                             if !p.company.isEmpty { Text(p.company).font(.subheadline) }
                             if !p.location.isEmpty { Text(p.location).font(.subheadline).foregroundColor(.secondary) }
                             if !p.note.isEmpty { Text(p.note).font(.caption).foregroundColor(.secondary) }
